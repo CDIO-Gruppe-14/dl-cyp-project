@@ -17,6 +17,7 @@ class Conformers(Dataset):
 
     def __getitem__(self, i):
         with np.load(self.folder / f'{self.frame.iloc[i].key}.npz') as d:
+            # Returnerer en dictionary med atomnummer, koordinater og labels
             return {'atomic_numbers': torch.tensor(d['z'], dtype=torch.long),
                     'node_coordinates': torch.tensor(d['pos'], dtype=torch.float32),
                     'y': torch.tensor(self.y[i])}

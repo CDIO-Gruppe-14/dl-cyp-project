@@ -3,7 +3,7 @@
 ## DO NOT TOUCH
 ## COPY TO NEW TEST FILE
 defaults:
-  - override /readout: mlp
+  - override /readout: mlp_baseline_regress
 
 model:
   name: atom_jepa

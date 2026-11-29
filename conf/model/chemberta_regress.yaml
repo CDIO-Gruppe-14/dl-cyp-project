@@ -1,0 +1,22 @@
+# @package _global_
+# Pretrained ChemBERTa-2 SMILES encoder + readout head, fine-tuned end to end.
+## DO NOT TOUCH
+## COPY TO NEW TEST FILE
+defaults:
+  - override /readout: mlp_chemberta_regress
+
+model:
+  name: chemberta
+  type: chemberta
+  checkpoint: DeepChem/ChemBERTa-77M-MTR
+  pooling: cls           # mean | cls
+  freeze_encoder: true   # true trains only the readout head
+  encoder_lr: 1.0e-6
+  readout_lr: 1.0e-4
+  max_length: 512
+
+train:
+  epochs: 30
+  batch_size: 4
+  weight_decay: 5.0e-2
+  grad_clip: 1.0

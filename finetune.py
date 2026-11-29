@@ -113,6 +113,11 @@ def train_torch(cfg, train, val, targets, task, data, out):
 
     # Begynder træning - epoch loop
     for epoch in range(1, cfg.train.epochs + 1):
+        if (epoch == 5 and cfg.model.type in ('atom_jepa', 'chemberta', 'chemberta_regress')) and cfg.model.freeze_encoder:
+            print('Unfreezing encoder after 10 epochs')
+            model.encoder.requires_grad_(True)
+            model.encoder._set_gradient_checkpointing(True)
+
         model.train() #sætter model i træningstilstand
         loss_sum, observed = 0., 0 # initialiserer summen af loss og antal observerede samples
 

@@ -18,16 +18,18 @@ class Smiles(Dataset):
         return len(self.smiles)
 
     def __getitem__(self, i):
-        return self.smiles[i], torch.tensor(self.y[i])
+        return self.smiles[i], torch.tensor(self.y[i]) # returnerer en tuple (SMILES-streng, labels)
 
 class ChemBERTaModel(nn.Module):
     def __init__(self, cfg, readout, n_targets, data_dir, device):
         super().__init__()
         self.cfg = cfg
         self._device = torch.device(device)
+        # Initializer tokenizer og encoder
         self.tokenizer = AutoTokenizer.from_pretrained(cfg.checkpoint)
         self.encoder = AutoModel.from_pretrained(cfg.checkpoint).to(self._device)
-        self.encoder.requires_grad_(not cfg.freeze_encoder)
+        self.encoder.requires_grad_(not cfg.freeze_encoder) # hvis freeze_encoder er True, fryses encoderens parametre, ellers trænes de
+        self.encoder._set_gradient_checkpointing(not cfg.freeze_encoder) # Enable gradient checkpointing hvis encoder is not frozen
         self.readout = build_readout(readout, self.encoder.config.hidden_size, n_targets).to(self._device)
 
     @property
