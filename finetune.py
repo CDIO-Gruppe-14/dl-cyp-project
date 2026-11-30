@@ -114,7 +114,7 @@ def train_torch(cfg, train, val, targets, task, data, out):
     for epoch in range(1, cfg.train.epochs + 1):
 
         # Nedstående er til at initially freeze så vi åbner for encoder efter 5 epochs:
-        if cfg.model.type in ['atom_jepa', 'atom_jepa_class_freeze_en_lr2', 'atom_jepa_class_freeze_en_lr3', 'atom_jepa_class_freeze_lr1', 'atom_jepa_class_freeze_lr2', 'atom_jepa_class_freeze_lr3'] and cfg.model.freeze_encoder and epoch == 16 :
+        if cfg.model.type in ['atom_jepa', 'atom_jepa_class_freeze_bs8' , 'atom_jepa_class_freeze_bs16' , 'atom_jepa_class_freeze_bs32' , 'atom_jepa_class_freeze_bs64', 'atom_jepa_class_freeze_en_lr3'] and cfg.model.freeze_encoder and epoch == 16 :
             #efter 6 epochs unfreezer vi encoderens parametre, så de nu kan opdateres under træning. Vi sætter også grad checkpointing til igen:
             model.encoder.freeze_encoder = False  # Unfreeze encoder efter 20 epochs
             model.encoder.set_grad_checkpointing(True)  # sætter nu grad checkpointing til igen
